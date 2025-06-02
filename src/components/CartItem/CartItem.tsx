@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux';
-import styles from './CartItem.module.css';
+import styles from './CartItem.module.scss';
 import type { AppDispath, RootStore } from '../../store/store';
 import type { CartItemProps } from './CartItem.props';
 import { cartActions } from '../../store/cart.slice';
