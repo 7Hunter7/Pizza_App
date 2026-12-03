@@ -4,7 +4,7 @@ import Headling from '../../components/Headling/Headling';
 import styles from './Cart.module.scss';
 import type { AppDispath } from '../../store/store';
 import CartItem from '../../components/CartItem/CartItem';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Product } from '../../interfaces/product.interface';
 import axios, { AxiosError } from 'axios';
 import { PREFIX } from '../../helpers/API';
@@ -15,6 +15,9 @@ import { cartActions } from '../../store/cart.slice';
 export function Cart() {
 	const [cartProducts, setCartProducts ] = useState<Product[]>([]);
 	const [error, setError ] = useState<string>();
+	// Ошибка загрузки товаров отдельно от ошибки оформления — иначе причина
+	// сбоя выводилась бы рядом с кнопкой «Оформить»
+	const [loadError, setLoadError ] = useState<string>();
 	const [isSubmitting, setIsSubmitting ] = useState<boolean>(false);
 	const items = useAppSelector(s => s.cart.items);
 	const jwt = useAppSelector(s => s.user.jwt);
@@ -57,23 +60,37 @@ export function Cart() {
 		}
 	};
 
+	// Кэш загруженных товаров: без него каждый клик +/- заново запрашивал всю корзину
+	const productsCache = useRef(new Map<number, Product>());
+
 	// Функции объявлены внутри эффекта, чтобы зависимость была ровно одна — items.
 	// cancelled гасит устаревшие ответы при быстрых кликах +/-.
 	useEffect(() => {
 		let cancelled = false;
+		const syncFromCache = () => setCartProducts(
+			items.map(i => productsCache.current.get(i.id)).filter((p): p is Product => Boolean(p))
+		);
 		const loadAllItems = async () => {
+			setLoadError(undefined);
+			const missing = items.filter(i => !productsCache.current.has(i.id));
+			if (missing.length === 0) {
+				syncFromCache();
+				return;
+			}
 			try {
-				const res = await Promise.all(
-					items.map(async i => (await axios.get<Product>(`${PREFIX}/products/${i.id}`)).data)
+				const loaded = await Promise.all(
+					missing.map(async i => (await axios.get<Product>(`${PREFIX}/products/${i.id}`)).data)
 				);
-				if (!cancelled) setCartProducts(res);
+				if (cancelled) return;
+				loaded.forEach(p => productsCache.current.set(p.id, p));
+				syncFromCache();
 			} catch(err) {
 				// Без catch один упавший GET оставлял корзину пустой с итогом 169 ₽
 				if (cancelled) return;
 				if (err instanceof AxiosError) {
-					setError(err.response?.data.message ?? err.message);
+					setLoadError(err.response?.data.message ?? err.message);
 				} else {
-					setError('Не удалось загрузить товары корзины');
+					setLoadError('Не удалось загрузить товары корзины');
 				}
 				console.error('Error: ', err);
 			}
@@ -85,6 +102,7 @@ export function Cart() {
 	return ( <>
 		<div className={styles.cart}>
 			<Headling className={styles.headling}>Корзина</Headling>
+			{loadError && <div className={styles.error}>{loadError}</div>}
 			{items.map(i => {
 				const product = cartProducts.find(p => p.id === i.id);
 				if(!product) return;
