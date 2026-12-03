@@ -37,8 +37,8 @@ const router = createBrowserRouter([
 				errorElement: <>Ошибка загрузки данных</>,
 				loader: async ({params}) => {
 					await new Promise<void>((resolve) => {
-						setTimeout(() => {resolve()}, 2000 ) 
-					})
+						setTimeout(() => {resolve();}, 2000 ); 
+					});
 					const { data } = await axios.get(`${PREFIX}/products/${params.id}`);
 					return data;
 				}
@@ -46,7 +46,7 @@ const router = createBrowserRouter([
 			{
 				path:'/success' ,
 				element: <Suspense fallback={<>Загрузка...</>}><Success/></Suspense>
-			},
+			}
 		]
 	},
 	{

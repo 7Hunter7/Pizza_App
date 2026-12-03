@@ -8,7 +8,7 @@ function Button({ children, className, appearence = 'small', ...props }: ButtonP
 			{...props}
 			className={cn(className, styles['button'], styles['accent'], {
 				[styles['small']]: appearence === 'small',
-				[styles['big']]: appearence === 'big',
+				[styles['big']]: appearence === 'big'
 			}
 			)}
 		>

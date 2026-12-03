@@ -6,7 +6,7 @@ import type { InputProps } from './Input.props';
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ className, isValid = true, ...props }, ref) {
 	return (
 		<input ref={ref} className={cn(className, styles['input'], {
-			[styles['invalid']]: !isValid,
+			[styles['invalid']]: !isValid
 		})} {...props}/> // Передаем остальные свойства
 	);
 });

@@ -7,7 +7,7 @@ const Search = forwardRef<HTMLInputElement, SearchProps>(function Search({ class
 	return (
 		<div className={styles['search-wrapper']}>
 			<input ref={ref} className={cn(className, styles['search'], {
-				[styles['invalid']]: !isValid,
+				[styles['invalid']]: !isValid
 			})} {...props}/>
 			<svg className={styles['search-icon']}				
 				xmlns="http://www.w3.org/2000/svg" 
