@@ -66,16 +66,24 @@ export const register  = createAsyncThunk<LoginResponse, {name: string, email: s
 );
 
 // Получение профиля пользователя
-export const getProfile  = createAsyncThunk<Profile, void, {state: RootStore}>('user/profile',
+export const getProfile  = createAsyncThunk<Profile, void, {state: RootStore, rejectValue: number}>('user/profile',
 	async ( _, thunkApi) => {
 		const jwt = thunkApi.getState().user.jwt;
-		// Запрос на сервер для получения профиля пользователя
-		const { data } = await axios.get<Profile>(`${PREFIX}/user/profile`, {
-			headers: {
-				Authorization: `Bearer ${jwt}`
+		try {
+			// Запрос на сервер для получения профиля пользователя
+			const { data } = await axios.get<Profile>(`${PREFIX}/user/profile`, {
+				headers: {
+					Authorization: `Bearer ${jwt}`
+				}
+			});
+			return data;
+		} catch(err) {
+			// Пробрасываем HTTP-статус: по 401 сбрасываем токен, остальные сбои сетевые
+			if (err instanceof AxiosError) {
+				return thunkApi.rejectWithValue(err.response?.status ?? 0);
 			}
-		});
-		return data;
+			return thunkApi.rejectWithValue(0);
+		}
 	}
 );
 
@@ -105,6 +113,13 @@ export const userSlice = createSlice({
 
 		builder.addCase(getProfile.fulfilled, (state, action) => {
 			state.profile = action.payload;
+		});
+		builder.addCase(getProfile.rejected, (state, action) => {
+			// Истёкший токен: снимаем его, иначе RequireAuth не отправит на логин
+			if (action.payload === 401) {
+				state.jwt = null;
+				state.profile = undefined;
+			}
 		});
 
 		builder.addCase(register.fulfilled, (state, action) => {
