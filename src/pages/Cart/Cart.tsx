@@ -61,10 +61,21 @@ export function Cart() {
 	useEffect(() => {
 		let cancelled = false;
 		const loadAllItems = async () => {
-			const res = await Promise.all(
-				items.map(async i => (await axios.get<Product>(`${PREFIX}/products/${i.id}`)).data)
-			);
-			if (!cancelled) setCartProducts(res);
+			try {
+				const res = await Promise.all(
+					items.map(async i => (await axios.get<Product>(`${PREFIX}/products/${i.id}`)).data)
+				);
+				if (!cancelled) setCartProducts(res);
+			} catch(err) {
+				// Без catch один упавший GET оставлял корзину пустой с итогом 169 ₽
+				if (cancelled) return;
+				if (err instanceof AxiosError) {
+					setError(err.response?.data.message ?? err.message);
+				} else {
+					setError('Не удалось загрузить товары корзины');
+				}
+				console.error('Error: ', err);
+			}
 		};
 		loadAllItems();
 		return () => { cancelled = true; };
