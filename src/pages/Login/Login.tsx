@@ -25,7 +25,7 @@ export function Login() {
 
 	useEffect(() => {
 		if(jwt) navigate('/');
-	}, [jwt]) 
+	}, [jwt, navigate]); 
 
 	// Получение данных полей формы
 	const submit = async(e: FormEvent) => {
@@ -56,7 +56,7 @@ export function Login() {
 		// 		setError(err.response?.data.message)
 		// 	}
 		// }
-	} 
+	}; 
 
 	return <div className={styles.login}>
 		<Headling>Вход</Headling>
@@ -72,9 +72,9 @@ export function Login() {
 			</div>
 			<Button appearence='big'>Вход</Button>
 		</form>
-			<div className={styles.links}>
-				<p>Нет аккаунта?</p>
-				<Link to='/auth/register'>Зарегистрироваться</Link>
-			</div>
-	</div>
+		<div className={styles.links}>
+			<p>Нет аккаунта?</p>
+			<Link to='/auth/register'>Зарегистрироваться</Link>
+		</div>
+	</div>;
 };

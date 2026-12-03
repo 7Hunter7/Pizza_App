@@ -28,7 +28,7 @@ export function Register() {
 
 	useEffect(() => {
 		if(jwt) navigate('/');
-	}, [jwt]) 
+	}, [jwt, navigate]); 
 
 	// Получение данных полей формы
 	const submit = async(e: FormEvent) => {
@@ -47,7 +47,7 @@ export function Register() {
 		<Headling>Регистрация</Headling>
 		{registerErrorMessage && <div className={styles.error}>Ошибка: {registerErrorMessage}</div>}
 		<form className={styles.form} onSubmit={submit}>
-		<div className={styles.field}>
+			<div className={styles.field}>
 				<label htmlFor='name'>Ваше Имя</label>
 				<Input id='name' name='name' placeholder='Имя'/>
 			</div>
@@ -61,9 +61,9 @@ export function Register() {
 			</div>
 			<Button appearence='big'>Зарегистрироваться</Button>
 		</form>
-			<div className={styles.links}>
-				<p>Есть аккаунт?</p>
-				<Link to='/auth/login'>Войти</Link>
-			</div>
-	</div>
+		<div className={styles.links}>
+			<p>Есть аккаунт?</p>
+			<Link to='/auth/login'>Войти</Link>
+		</div>
+	</div>;
 };
