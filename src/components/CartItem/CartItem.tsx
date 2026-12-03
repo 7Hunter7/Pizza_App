@@ -30,7 +30,7 @@ function CartItem(props : CartItemProps)  {
 					<div className={styles.price}>{props.price}&nbsp;₽</div>
 				</div>
 				<div className={styles.actions}>
-					<button className={styles['button']} onClick={descrease}>
+					<button type='button' className={styles['button']} onClick={descrease} aria-label='Уменьшить количество'>
 						<svg 
 							xmlns="http://www.w3.org/2000/svg"
 							width="32"
@@ -41,7 +41,7 @@ function CartItem(props : CartItemProps)  {
 						</svg>
 					</button>
 					<div className={styles['count']}>{props.count}</div>
-					<button className={styles['button']} onClick={increase}>
+					<button type='button' className={styles['button']} onClick={increase} aria-label='Увеличить количество'>
 						<svg 
 							xmlns="http://www.w3.org/2000/svg" 
 							width="32"
@@ -51,7 +51,7 @@ function CartItem(props : CartItemProps)  {
 							<path  d="M17 13h-4v4h-2v-4H7v-2h4V7h2v4h4m-5-9A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/>
 						</svg>
 					</button>
-					<button className={styles['button']} onClick={remove}>
+					<button type='button' className={styles['button']} onClick={remove} aria-label='Удалить товар'>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="32"
