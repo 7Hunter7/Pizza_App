@@ -51,7 +51,7 @@ export function Login() {
 			</div>
 			<div className={styles.field}>
 				<label htmlFor='password'>Ваш пароль</label>
-				<Input id='password' name='password' placeholder='Пароль'/>
+				<Input id='password' name='password' type='password' placeholder='Пароль'/>
 			</div>
 			<Button appearence='big'>Вход</Button>
 		</form>
