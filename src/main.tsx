@@ -36,9 +36,6 @@ const router = createBrowserRouter([
 				element: <Product/>,
 				errorElement: <>Ошибка загрузки данных</>,
 				loader: async ({params}) => {
-					await new Promise<void>((resolve) => {
-						setTimeout(() => {resolve();}, 2000 ); 
-					});
 					const { data } = await axios.get(`${PREFIX}/products/${params.id}`);
 					return data;
 				}
