@@ -36,9 +36,6 @@ export function Register() {
 		dispatch(userActions.clearRegisterError());
 		const target = e.target as typeof e.target & RegisterForm;
 		const { name, email, password } = target;
-		console.log('Name: ', name.value);
-		console.log('Email: ', email.value);
-		console.log('Password: ', password.value);
 		// Отправка запроса на сервер для входа
 		dispatch(register({name: name.value, email: email.value, password: password.value})); 
 	};
