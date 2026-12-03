@@ -25,8 +25,8 @@ const initialState: UserState = {
 };
 
 // Вход пользователя
-export const login  = createAsyncThunk('user/login',
-	async (params: {email: string, password: string}) => {
+export const login  = createAsyncThunk<LoginResponse, {email: string, password: string}, {rejectValue: string}>('user/login',
+	async (params, thunkApi) => {
 		try {
 			// Запрос на сервер с данными из полей формы
 			const { data } = await axios.post<LoginResponse>(`${PREFIX}/auth/login`, {
@@ -35,16 +35,19 @@ export const login  = createAsyncThunk('user/login',
 			});
 			return data;
 		} catch(err) {
-			if(err instanceof AxiosError) {
-				throw new Error(err.response?.data.message);
+			// rejectWithValue передаёт текст сервера в action.payload,
+			// иначе в UI попадал бы общий "Rejected" вместо причины отказа
+			if (err instanceof AxiosError) {
+				return thunkApi.rejectWithValue(err.response?.data.message ?? err.message);
 			}
+			return thunkApi.rejectWithValue('Не удалось выполнить вход');
 		}
 	}
 );
 
 // Регистрация пользователя
-export const register  = createAsyncThunk('user/register',
-	async (params: {name: string, email: string, password: string}) => {
+export const register  = createAsyncThunk<LoginResponse, {name: string, email: string, password: string}, {rejectValue: string}>('user/register',
+	async (params, thunkApi) => {
 		try {
 			// Запрос на сервер с данными из полей формы
 			const { data } = await axios.post<LoginResponse>(`${PREFIX}/auth/register`, {
@@ -54,9 +57,10 @@ export const register  = createAsyncThunk('user/register',
 			});
 			return data;
 		} catch(err) {
-			if(err instanceof AxiosError) {
-				throw new Error(err.response?.data.message);
+			if (err instanceof AxiosError) {
+				return thunkApi.rejectWithValue(err.response?.data.message ?? err.message);
 			}
+			return thunkApi.rejectWithValue('Не удалось зарегистрироваться');
 		}
 	}
 );
@@ -96,7 +100,7 @@ export const userSlice = createSlice({
 			state.jwt = action.payload.access_token;
 		});
 		builder.addCase(login.rejected, (state, action) => {
-			state.loginErrorMessage = action.error.message;
+			state.loginErrorMessage = action.payload ?? action.error.message;
 		});
 
 		builder.addCase(getProfile.fulfilled, (state, action) => {
@@ -108,7 +112,7 @@ export const userSlice = createSlice({
 			state.jwt = action.payload.access_token;
 		});
 		builder.addCase(register.rejected, (state, action) => {
-			state.registerErrorMessage = action.error.message;
+			state.registerErrorMessage = action.payload ?? action.error.message;
 		});
 	} 
 }); 
