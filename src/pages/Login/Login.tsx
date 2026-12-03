@@ -33,30 +33,13 @@ export function Login() {
 		dispatch(userActions.clearLoginError());
 		const target = e.target as typeof e.target & LoginForm;
 		const { email, password } = target;
-		console.log('Email: ', email.value);
-		console.log('Password: ', password.value);
 		await sendLogin(email.value, password.value);
 	};
 
 	// Отправка запроса на сервер для входа
-	const sendLogin = async (email:string, password:string) => {
-		dispatch(login ({email,password})); 
-		// try {
-		// 	// Запрос на сервер с данными из полей формы
-		// 	const { data } = await axios.post<LoginResponse>(`${PREFIX}/auth/login`, {
-		// 		email,
-		// 		password
-		// 	})
-		// 	console.log('Data from sendLogin(): ', data);
-		// 	dispatch(userActions.addJwt(data.access_token)); // запись токена в state 
-		// 	navigate('/');
-		// } catch(err) {
-		// 	if (err instanceof AxiosError) {
-		// 		console.error('Error: ', err);
-		// 		setError(err.response?.data.message)
-		// 	}
-		// }
-	}; 
+	const sendLogin = async (email: string, password: string) => {
+		dispatch(login({ email, password }));
+	};
 
 	return <div className={styles.login}>
 		<Headling>Вход</Headling>
