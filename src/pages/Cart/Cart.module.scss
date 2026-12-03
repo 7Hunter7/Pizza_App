@@ -30,3 +30,14 @@
   align-items: center;
   justify-content: center;
 }
+.checkoutInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.error {
+  color: #FE724C;
+  font-size: 0.95rem;
+  text-align: center;
+}
