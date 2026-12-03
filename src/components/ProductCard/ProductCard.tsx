@@ -47,7 +47,7 @@ function ProductCard(props : ProductCardProps) {
 				<div className={styles.description}>{props.description}</div>
 			</div>
 		</div>
-		</Link>
+	</Link>
 	);
 }
 
