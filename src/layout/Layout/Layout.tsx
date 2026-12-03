@@ -16,8 +16,9 @@ export function Layout() {
 	const items = useAppSelector(s => s.cart.items);
   
 	useEffect(() => {
-		dispatch(getProfile());
-	}, [dispatch]); 
+		// Профиль уже в сторе — повторный запрос при каждом монтировании лейаута не нужен
+		if (!profile) dispatch(getProfile());
+	}, [dispatch, profile]); 
 
 	// Выход из приложения
 	const logout = () => {
