@@ -2,8 +2,9 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button/Button';
 import styles from './Layout.module.scss';
 import cn from 'classnames';
-import { useDispatch, useSelector } from 'react-redux';
-import type { AppDispath, RootStore } from '../../store/store';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../../store/hooks';
+import type { AppDispath } from '../../store/store';
 import { getProfile, userActions } from '../../store/user.slice';
 import type { CartItem } from '../../store/cart.slice';
 import { useEffect } from 'react';
@@ -11,8 +12,8 @@ import { useEffect } from 'react';
 export function Layout() {
 	const navigate = useNavigate();
 	const dispatch = useDispatch<AppDispath>();
-	const profile = useSelector((s: RootStore) => s.user.profile);
-	const items = useSelector((s: RootStore) => s.cart.items);
+	const profile = useAppSelector(s => s.user.profile);
+	const items = useAppSelector(s => s.cart.items);
   
 	useEffect(() => {
 		dispatch(getProfile());

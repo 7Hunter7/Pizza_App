@@ -4,8 +4,9 @@ import Headling from '../../components/Headling/Headling';
 import Input from '../../components/Input/Input';
 import styles from '../Login/Login.module.scss';
 import { useEffect, type FormEvent } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import type { AppDispath, RootStore } from '../../store/store';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../../store/hooks';
+import type { AppDispath } from '../../store/store';
 import { register, userActions } from '../../store/user.slice';
 
 // Типизация полей формы
@@ -24,7 +25,7 @@ export type RegisterForm = {
 export function Register() {
 	const navigate = useNavigate();
 	const dispatch = useDispatch<AppDispath>();
-	const { jwt, registerErrorMessage } = useSelector((s: RootStore) => s.user);
+	const { jwt, registerErrorMessage } = useAppSelector(s => s.user);
 
 	useEffect(() => {
 		if(jwt) navigate('/');

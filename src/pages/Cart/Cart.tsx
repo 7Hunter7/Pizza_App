@@ -1,7 +1,8 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useAppSelector } from '../../store/hooks';
 import Headling from '../../components/Headling/Headling';
 import styles from './Cart.module.scss';
-import type { AppDispath, RootStore } from '../../store/store';
+import type { AppDispath } from '../../store/store';
 import CartItem from '../../components/CartItem/CartItem';
 import { useEffect, useState } from 'react';
 import type { Product } from '../../interfaces/product.interface';
@@ -15,8 +16,8 @@ export function Cart() {
 	const [cartProducts, setCartProducts ] = useState<Product[]>([]);
 	const [error, setError ] = useState<string>();
 	const [isSubmitting, setIsSubmitting ] = useState<boolean>(false);
-	const items = useSelector((s: RootStore) => s.cart.items);
-	const jwt = useSelector((s: RootStore) => s.user.jwt);
+	const items = useAppSelector(s => s.cart.items);
+	const jwt = useAppSelector(s => s.user.jwt);
 	const navigate = useNavigate();
 	const dispatch = useDispatch<AppDispath>();
 
